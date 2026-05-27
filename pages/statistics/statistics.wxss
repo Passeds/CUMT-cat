@@ -1,0 +1,333 @@
+/* ====== 页面基础 ====== */
+.page {
+  padding: 20rpx 30rpx 60rpx;
+}
+
+/* ====== 加载动画 ====== */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+.loading-icon {
+  font-size: 80rpx;
+  animation: bounce 1s infinite alternate;
+}
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-20rpx);
+  }
+}
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ====== 模块区 ====== */
+.section {
+  margin-bottom: 30rpx;
+}
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16rpx;
+  padding-left: 10rpx;
+  border-left: 6rpx solid #e8833a;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.empty-tip {
+  text-align: center;
+  color: #bbb;
+  font-size: 28rpx;
+  padding: 40rpx 0;
+}
+
+/* ====== 新版绝育情况总览 ====== */
+.sterilization-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30rpx;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-num {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+.stat-item.total .stat-num {
+  color: #e8833a;
+}
+.stat-item.spayed .stat-num {
+  color: #52c41a;
+}
+.stat-item.unspayed .stat-num {
+  color: #ff4d4f;
+}
+.stat-item.unknown .stat-num {
+  color: #bfbfbf;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.progress-wrap {
+  background: #fdfaf8;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #555;
+  margin-bottom: 12rpx;
+}
+.rate-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #e8833a;
+}
+.progress-bar-new {
+  width: 100%;
+  height: 24rpx;
+  background-color: #ffe8d6;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #ffcba4, #e8833a);
+  border-radius: 12rpx;
+  transition: width 0.8s ease;
+}
+
+/* ====== 毛色分布卡片网格 ====== */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  justify-content: space-between;
+}
+.color-card {
+  width: 46%;
+  background: #fcfcfc;
+  border: 1rpx solid #eee;
+  border-left-width: 8rpx;
+  border-left-style: solid;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.color-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.color-val {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.color-count {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #555;
+}
+.color-pct {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ====== 热点出没地列表 ====== */
+.location-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+.location-item {
+  display: flex;
+  align-items: center;
+}
+.loc-rank {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #fff;
+  background: #d4733a;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  width: 70rpx;
+  text-align: center;
+}
+.location-item:nth-child(1) .loc-rank {
+  background: #e84c3a;
+}
+.location-item:nth-child(2) .loc-rank {
+  background: #e8833a;
+}
+.location-item:nth-child(3) .loc-rank {
+  background: #e8aa3a;
+}
+
+.loc-main {
+  flex: 1;
+}
+.loc-name-wrap {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+  font-size: 26rpx;
+  color: #444;
+}
+.loc-name {
+  font-weight: 600;
+}
+.loc-count {
+  color: #999;
+  font-size: 24rpx;
+}
+.loc-track {
+  width: 100%;
+  height: 12rpx;
+  background: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+.loc-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.6s ease;
+}
+
+/* ====== 明星小猫领奖台 ====== */
+.podium-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 30rpx 0 20rpx;
+  gap: 20rpx;
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20rpx;
+  padding: 20rpx 16rpx 30rpx;
+  position: relative;
+  cursor: pointer;
+}
+
+/* 三个台阶高度 */
+.podium-item.first {
+  background: linear-gradient(180deg, #fef7e0 0%, #fff8e7 100%);
+  border: 2rpx solid #f5d742;
+  padding-top: 40rpx;
+  width: 200rpx;
+  z-index: 2;
+}
+.podium-item.second {
+  background: linear-gradient(180deg, #f0f4f8 0%, #f5f7fa 100%);
+  border: 2rpx solid #d0d5dd;
+  width: 170rpx;
+  padding-top: 20rpx;
+}
+.podium-item.third {
+  background: linear-gradient(180deg, #fdf0e8 0%, #fef5ee 100%);
+  border: 2rpx solid #e8c5a0;
+  width: 170rpx;
+  padding-top: 20rpx;
+}
+
+.podium-item:active {
+  opacity: 0.8;
+}
+
+.crown {
+  font-size: 48rpx;
+  position: absolute;
+  top: -30rpx;
+}
+
+.podium-avatar {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.podium-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-top: 14rpx;
+}
+
+.podium-views {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.podium-rank {
+  margin-top: 10rpx;
+  padding: 4rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.podium-rank.gold {
+  background: #f5d742;
+  color: #7a6200;
+}
+.podium-rank.silver {
+  background: #d0d5dd;
+  color: #555;
+}
+.podium-rank.bronze {
+  background: #e8c5a0;
+  color: #7a5230;
+}
+
+/* 排名提示 */
+.ranking-hint {
+  text-align: center;
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: -10rpx;
+  margin-bottom: 10rpx;
+}
+
+/* ====== 尾部 ====== */
+.footer {
+  text-align: center;
+  color: #bbb;
+  font-size: 22rpx;
+  padding: 40rpx 0;
+}

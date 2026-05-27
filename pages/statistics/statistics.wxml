@@ -1,0 +1,128 @@
+<view class="page">
+
+  <!-- ====== 加载动画 ====== -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-icon">🐱</view>
+    <view class="loading-text">正在统计喵口数据...</view>
+  </view>
+
+  <view wx:else>
+
+    <!-- ====== 模块1：明星小猫领奖台 Top3 ====== -->
+    <view class="section">
+      <view class="section-title">🏆 当日明星小猫</view>
+      <view class="card star-card">
+        <view wx:if="{{starData.length === 0}}" class="empty-tip">暂无数据</view>
+        <block wx:else>
+          <view class="podium-row">
+            <!-- 第2名（左侧） -->
+            <view wx:if="{{starData[1]}}" class="podium-item second" bindtap="goDetail" data-id="{{starData[1]._id}}">
+              <image class="podium-avatar" src="{{starData[1].avatarUrl}}" mode="aspectFill" binderror="onImageError" data-index="1" />
+              <view class="podium-name">{{starData[1].name}}</view>
+              <view class="podium-views">{{starData[1].views}} 次</view>
+              <view class="podium-rank silver">2nd</view>
+            </view>
+            <!-- 第1名（中间最高） -->
+            <view wx:if="{{starData[0]}}" class="podium-item first" bindtap="goDetail" data-id="{{starData[0]._id}}">
+              <view class="crown">👑</view>
+              <image class="podium-avatar" src="{{starData[0].avatarUrl}}" mode="aspectFill" binderror="onImageError" data-index="0" />
+              <view class="podium-name">{{starData[0].name}}</view>
+              <view class="podium-views">{{starData[0].views}} 次</view>
+              <view class="podium-rank gold">1st</view>
+            </view>
+            <!-- 第3名（右侧） -->
+            <view wx:if="{{starData[2]}}" class="podium-item third" bindtap="goDetail" data-id="{{starData[2]._id}}">
+              <image class="podium-avatar" src="{{starData[2].avatarUrl}}" mode="aspectFill" binderror="onImageError" data-index="2" />
+              <view class="podium-name">{{starData[2].name}}</view>
+              <view class="podium-views">{{starData[2].views}} 次</view>
+              <view class="podium-rank bronze">3rd</view>
+            </view>
+          </view>
+          <view class="ranking-hint">💡 按猫咪详情页浏览次数降序排列</view>
+        </block>
+      </view>
+    </view>
+
+    <!-- ====== 模块2：绝育猫咪数量统计 ====== -->
+    <view class="section">
+      <view class="section-title">🏥 概况与绝育统计</view>
+      <view class="card">
+        <view wx:if="{{!sterilizationData}}" class="empty-tip">暂无数据</view>
+        <block wx:else>
+          <view class="sterilization-summary">
+            <view class="stat-item total">
+              <text class="stat-num">{{sterilizationData.total}}</text>
+              <text class="stat-label">总数(只)</text>
+            </view>
+            <view class="stat-item spayed">
+              <text class="stat-num">{{sterilizationData.spayedCount}}</text>
+              <text class="stat-label">已绝育</text>
+            </view>
+            <view class="stat-item unspayed">
+              <text class="stat-num">{{sterilizationData.unspayedCount}}</text>
+              <text class="stat-label">未绝育</text>
+            </view>
+            <view class="stat-item unknown">
+              <text class="stat-num">{{sterilizationData.unknownCount}}</text>
+              <text class="stat-label">未知</text>
+            </view>
+          </view>
+          <view class="progress-wrap">
+            <view class="progress-info">
+              <text>整体绝育率</text>
+              <text class="rate-text">{{sterilizationData.spayedRate}}%</text>
+            </view>
+            <progress percent="{{sterilizationData.spayedRate}}" stroke-width="12" backgroundColor="#f0f0f0" activeColor="#E8833A" />
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- ====== 模块3：毛色分布 ====== -->
+    <view class="section">
+      <view class="section-title">🎨 毛色分布</view>
+      <view class="card">
+        <view wx:if="{{colorData.length === 0}}" class="empty-tip">暂无数据</view>
+        <block wx:else>
+          <view class="color-grid">
+            <view class="color-card" wx:for="{{colorData}}" wx:key="name" style="border-left-color: {{item.color}}">
+              <view class="color-name">{{item.name}}</view>
+              <view class="color-val">
+                <text class="color-count">{{item.count}}只</text>
+                <text class="color-pct">{{item.pct}}%</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- ====== 模块4：出没地点热度 Top5 ====== -->
+    <view class="section">
+      <view class="section-title">📍 热点出没地</view>
+      <view class="card">
+        <view wx:if="{{locationData.length === 0}}" class="empty-tip">暂无数据</view>
+        <block wx:else>
+          <view class="location-list">
+            <view class="location-item" wx:for="{{locationData}}" wx:key="name">
+              <view class="loc-rank">HOT {{index + 1}}</view>
+              <view class="loc-main">
+                <view class="loc-name-wrap">
+                  <text class="loc-name">{{item.name}}</text>
+                  <text class="loc-count">{{item.count}} 只</text>
+                </view>
+                <view class="loc-track">
+                  <view class="loc-fill" style="{{item.barStyle}}"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 尾部署名 -->
+    <view class="footer">数据更新于 {{updateTime}}</view>
+
+  </view>
+</view>

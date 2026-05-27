@@ -1,0 +1,83 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/about/about",
+    "pages/statistics/statistics",
+    "pages/catSearch/catSearch"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/catDetail",
+      "pages": ["catDetail"]
+    },
+    {
+      "root": "pages/editCat",
+      "pages": ["editCat"]
+    },
+    {
+      "root": "pages/addCat",
+      "pages": ["addCat"]
+    },
+    {
+      "root": "pages/search",
+      "pages": ["search"]
+    },
+    {
+      "root": "pages/adminApproval",
+      "pages": ["adminApproval"]
+    },
+    {
+      "root": "pages/all",
+      "pages": ["all"]
+    },
+    {
+      "root": "pages/colors",
+      "pages": ["colors"]
+    },
+    {
+      "root": "pages/logs",
+      "pages": ["logs"]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": [
+        "pages/catDetail",
+        "pages/search",
+        "pages/all",
+        "pages/colors"
+      ]
+    }
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "矿喵图鉴",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "selectedColor": "#E8833A",
+    "color": "#888888",
+    "list": [
+      {
+        "text": "🔍 查猫",
+        "pagePath": "pages/index/index"
+      },
+      {
+        "text": "📷 识猫",
+        "pagePath": "pages/catSearch/catSearch"
+      },
+      {
+        "text": "📊 统计",
+        "pagePath": "pages/statistics/statistics"
+      },
+      {
+        "text": "❤️ 关于",
+        "pagePath": "pages/about/about"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,61 @@
+/*搜索框*/
+.cancel-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  /* align-items: center; */
+}
+
+.cancel {
+  font-size: 35rpx;
+  margin-top: 50rpx;
+  margin-right: 40rpx;
+  font-weight: bold;
+  color: black;
+}
+
+/* 关系标签选择 */
+.relationship-section {
+  margin: 10rpx 0;
+}
+.relationship-item {
+  margin-bottom: 16rpx;
+}
+.relationship-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.relation-tag-input {
+  width: 180rpx;
+  padding: 14rpx 16rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  background: #fff;
+}
+.relation-cat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14rpx 16rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+.relation-delete {
+  color: #ff4d4f;
+  font-size: 30rpx;
+  padding: 10rpx;
+}
+.add-relation-btn {
+  display: inline-block;
+  padding: 14rpx 28rpx;
+  border: 1rpx dashed #94070a;
+  border-radius: 8rpx;
+  color: #94070a;
+  font-size: 26rpx;
+  text-align: center;
+  margin-top: 10rpx;
+}

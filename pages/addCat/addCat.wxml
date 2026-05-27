@@ -1,0 +1,179 @@
+<!-- ======== 必填项 ======== -->
+
+<view class="head1">
+  <text user-select="true">名字</text><text style="color:red;"> *</text>
+</view>
+<input data-key='name' bindinput="inputText" class="edit-input" value="{{cat.name}}" placeholder="请输入猫咪名字" />
+
+<view class="head1">
+  <text user-select="true">猫咪状态</text><text style="color:red;"> *</text>
+</view>
+<picker mode="selector" bindchange="bindCatStatusChange" range="{{catStatusOptions}}" value="{{catStatusIndex}}">
+  <view class="edit-input">
+    {{cat.catStatus}}
+  </view>
+</picker>
+
+<!-- ======== 基本信息（始终显示） ======== -->
+
+<view class="head1">
+  <text user-select="true">昵称</text>
+</view>
+<input data-key='nickName' bindinput="inputText" class="edit-input" value="{{cat.nickName}}" placeholder="可选" />
+
+<view class="head1">
+  <text user-select="true">外貌</text>
+</view>
+<input data-key='appearance' bindinput="inputText" class="edit-input" value="{{cat.appearance}}" placeholder="可选" />
+
+<view class="head1">
+  <text user-select="true">毛色分类</text><text style="color:red;"> *</text>
+</view>
+<picker mode="selector" data-key='classification' bindchange="bindPickerChange" range="{{pickers.classification}}" value='{{picker_selected.classification}}'>
+  <view class="edit-input">
+    {{cat.classification}}
+  </view>
+</picker>
+
+<view class="head1">
+  <text user-select="true">性别</text><text style="color:red;"> *</text>
+</view>
+<picker mode="selector" data-key='gender' bindchange="bindPickerChange" range="{{pickers.gender}}" value='{{picker_selected.gender}}'>
+  <view class="edit-input">
+    {{cat.gender}}
+  </view>
+</picker>
+
+<view class="head1">
+  <text user-select="true">绝育情况</text>
+</view>
+<picker mode="selector" data-key='isSterilization' bindchange="bindPickerChange" range="{{pickers.isSterilization}}" value='{{picker_selected.isSterilization}}'>
+  <view class="edit-input">
+    {{cat.isSterilization}}
+  </view>
+</picker>
+
+<view class="head1">
+  <text user-select="true">绝育时间</text>
+</view>
+<input data-key='sterilizationTime' bindinput="inputText" class="edit-input" value="{{cat.sterilizationTime}}" placeholder="可选" />
+
+<view class="head1">
+  <text user-select="true">出生时间</text>
+</view>
+<input data-key='birthTime' bindinput="inputText" class="edit-input" value="{{cat.birthTime}}" placeholder="可选" />
+
+<view class="head1">
+  <text user-select="true">性格</text>
+</view>
+<input data-key='character' bindinput="inputText" class="edit-input" value="{{cat.character}}" placeholder="请填写性格描述" />
+
+<view class="head1">
+  <text user-select="true">第一次目击时间</text>
+</view>
+<input data-key='firstSightingTime' bindinput="inputText" class="edit-input" value="{{cat.firstSightingTime}}" placeholder="可选" />
+
+<!-- ======== 出没地点（喵星时隐藏） ======== -->
+<view wx:if="{{showFields.showLocation}}" class="head1">
+  <text user-select="true">出没地点</text>
+</view>
+<input wx:if="{{showFields.showLocation}}" data-key='location' bindinput="inputText" class="edit-input" value="{{cat.location}}" placeholder="可选" />
+
+<!-- ======== 是否寻找领养（在校/毕业时显示） ======== -->
+<view wx:if="{{showFields.showIsAdoption}}" class="head1">
+  <text user-select="true">是否寻找领养</text>
+</view>
+<picker wx:if="{{showFields.showIsAdoption}}" mode="selector" data-key='isAdoption' bindchange="bindPickerChange" range="{{pickers.isAdoption}}" value='{{picker_selected.isAdoption}}'>
+  <view class="edit-input">
+    {{cat.isAdoption}}
+  </view>
+</picker>
+
+<!-- ======== 失踪时间（休学时显示） ======== -->
+<view wx:if="{{showFields.showMissingTime}}" class="head1">
+  <text user-select="true">失踪时间</text>
+</view>
+<input wx:if="{{showFields.showMissingTime}}" data-key='missingTime' bindinput="inputText" class="edit-input" value="{{cat.missingTime}}" placeholder="可选" />
+
+<!-- ======== 送养时间（毕业时显示） ======== -->
+<view wx:if="{{showFields.showDeliveryTime}}" class="head1">
+  <text user-select="true">送养时间</text>
+</view>
+<picker wx:if="{{showFields.showDeliveryTime}}" mode="date" fields="month" data-key='deliveryTime' bindchange="bindDateChange" value='{{cat.deliveryTime}}'>
+  <view class="edit-input">
+    {{cat.deliveryTime}}
+  </view>
+</picker>
+
+<!-- ======== 离世信息（喵星时显示） ======== -->
+<view wx:if="{{showFields.showDeathTime}}" class="head1">
+  <text user-select="true">离世时间</text>
+</view>
+<picker wx:if="{{showFields.showDeathTime}}" mode="date" fields="month" data-key='deathTime' bindchange="bindDateChange" value='{{cat.deathTime}}'>
+  <view class="edit-input">
+    {{cat.deathTime}}
+  </view>
+</picker>
+
+<view wx:if="{{showFields.showDeathReason}}" class="head1">
+  <text user-select="true">离世原因</text>
+</view>
+<input wx:if="{{showFields.showDeathReason}}" data-key='deathReason' bindinput="inputText" class="edit-input" value="{{cat.deathReason}}" placeholder="可选" />
+
+<!-- ======== 通用字段（始终显示） ======== -->
+
+<view class="head1">
+  <text user-select="true">已上传的追加图片数</text>
+</view>
+<view class="edit-input">
+  {{cat.lifePhotos && cat.lifePhotos.length ? cat.lifePhotos.length + ' 张' : '0 张'}}
+</view>
+
+<view class="head1">
+  <text user-select="true">照片上传</text>
+</view>
+  <!-- 上传限制提示 -->
+  <view style="color:#D98748; font-size:26rpx; margin-bottom: 12rpx; text-align:center;">
+    头像和生活照都只能上传1张且需小于5MB
+  </view>
+<view style="display:flex; justify-content:space-around; margin: 20rpx;">
+  <button size="mini" bindtap="uploadAvatar">上传头像</button>
+  <button size="mini" bindtap="uploadLifePhoto">上传生活照</button>
+</view>
+<canvas type="2d" id="compressCanvas" style="position:fixed; left:-9999px; width: 1280px; height: 1280px;"></canvas>
+
+<view class="head1">
+  <text user-select="true">加音频数</text>
+</view>
+<picker mode="selector" data-key='audioNumber' bindchange="bindPickerChange" range="{{pickers.audioNumber}}" value='{{picker_selected.audioNumber}}'>
+  <view class="edit-input">
+    {{cat.audioNumber}}
+  </view>
+</picker>
+
+<view class="head1">
+  <text user-select="true">备注</text>
+</view>
+<input data-key='notes' bindinput="inputText" class="edit-input" value="{{cat.notes}}" placeholder="可选" />
+
+<view class="head1">
+  <text user-select="true">关系</text>
+</view>
+<view class="relationship-section">
+  <view class="relationship-item" wx:for="{{cat.relationships}}" wx:key="index" wx:for-index="idx">
+    <view class="relationship-row">
+      <input class="relation-tag-input" placeholder="输入关系(如:情侣)" value="{{item.tag}}" data-idx="{{idx}}" bindinput="onRelationTagInput" />
+      <input class="relation-cat-input" placeholder="相关猫咪名字" value="{{item.cat}}" data-idx="{{idx}}" bindinput="onRelationCatInput" />
+      <text class="relation-delete" data-idx="{{idx}}" bindtap="onDeleteRelation">✖</text>
+    </view>
+  </view>
+  <view class="add-relation-btn" bindtap="onAddRelation">+ 添加关系</view>
+</view>
+
+<!-- </view> -->
+
+<text> \n </text>
+
+<button class='primary' bindtap='upload' style="margin: 0;">确定提交</button>
+
+<text> \n </text>

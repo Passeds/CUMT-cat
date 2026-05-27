@@ -1,0 +1,118 @@
+<!--pages/catSearch/catSearch.wxml-->
+<view class="container">
+
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="title">📷 AI 识猫</text>
+    <text class="subtitle">拍照或选择照片，识别校园猫咪</text>
+  </view>
+
+  <!-- 未选择照片时：拍照/选图按钮 -->
+  <view wx:if="{{!hasPhoto}}" class="upload-area">
+    <view class="upload-icon">🐱</view>
+    <text class="upload-text">选择一张猫咪照片</text>
+    <text class="upload-desc">AI 将在照片库中寻找最相似的猫咪</text>
+
+    <view class="btn-group">
+      <button class="btn-primary" bindtap="takePhoto">
+        <text>📸 拍 照</text>
+      </button>
+      <button class="btn-secondary" bindtap="chooseFromAlbum">
+        <text>🖼️ 从相册选</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 已选照片但搜索中 -->
+  <view wx:if="{{hasPhoto && isSearching}}" class="searching-area">
+    <view class="photo-preview">
+      <image class="preview-img" src="{{photoPath}}" mode="aspectFill"></image>
+    </view>
+    <view class="loading-spinner">
+      <view class="spinner"></view>
+      <text class="loading-text">{{message}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{hasPhoto && !isSearching && hasResult}}" class="result-area">
+    <!-- 用户拍的图 -->
+    <view class="user-photo-section">
+      <text class="section-label">您拍的图片</text>
+      <view class="user-photo-wrap">
+        <image class="user-photo" src="{{photoPath}}" mode="aspectFill"></image>
+      </view>
+    </view>
+
+    <!-- 提示信息 -->
+    <view class="result-message">
+      <text>{{message}}</text>
+    </view>
+
+    <!-- 重新选择按钮 -->
+    <view class="retake-btn" bindtap="retakePhoto">
+      <text>📷 重新识别</text>
+    </view>
+
+    <!-- 分割线 -->
+    <view class="section-divider">
+      <view class="divider-line"></view>
+      <text class="divider-text">识别结果</text>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 相似猫咪列表 -->
+    <view wx:if="{{results.length > 0}}" class="results-list">
+      <view
+        wx:for="{{results}}"
+        wx:key="_id"
+        class="result-card"
+        bindtap="goToDetail"
+        data-_id="{{item._id}}"
+      >
+        <!-- 排名徽章 -->
+        <view class="rank-badge rank-{{index + 1}}">{{index + 1}}</view>
+
+        <!-- 猫咪头像 -->
+        <image
+          class="result-avatar"
+          src="{{item.imageUrl || url + item.name + '_circle.png'}}?t={{cacheT}}"
+          mode="aspectFill"
+        ></image>
+
+        <!-- 信息区域 -->
+        <view class="result-info">
+          <view class="result-name">{{item.name || '未知猫咪'}}</view>
+          <view class="result-meta">
+            <text wx:if="{{item.status}}" class="meta-tag">{{item.status}}</text>
+            <text wx:if="{{item.color}}" class="meta-text">{{item.color}}</text>
+          </view>
+        </view>
+
+        <!-- 相似度 -->
+        <view class="similarity">
+          <text class="similarity-num">{{item.similarityDesc}}</text>
+          <text class="similarity-label">相似度</text>
+        </view>
+
+        <!-- 箭头 -->
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 无结果 -->
+    <view wx:if="{{results.length === 0}}" class="no-result">
+      <text class="no-result-icon">🔍</text>
+      <text class="no-result-text">未找到相似猫咪</text>
+      <text class="no-result-desc">试试换个角度拍一张？</text>
+      <button class="btn-retry" bindtap="retakePhoto">重新拍照</button>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-tip">
+    <text>💡 提示：本功能按相似度排序，越靠上越相似</text>
+    <text>点击猫咪卡片可查看详细信息</text>
+  </view>
+
+</view>

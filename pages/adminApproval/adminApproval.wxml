@@ -1,0 +1,31 @@
+<view class="page-container">
+  <view class="header">
+    <text class="title">待审批申请</text>
+    <text class="subtitle">共 {{applyList.length}} 条新的管理员申请</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  
+  <view wx:elif="{{applyList.length === 0}}" class="empty-state">
+    <text>暂无待审批的申请</text>
+  </view>
+
+  <scroll-view wx:else class="list-container" scroll-y>
+    <view class="apply-card" wx:for="{{applyList}}" wx:key="_id">
+      <view class="apply-info">
+        <view class="info-row">
+          <text class="label">申请人：</text>
+          <text class="value highlight">{{item.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">邀请码：</text>
+          <text class="value">{{item.inviteCode || '无'}}</text>
+        </view>
+      </view>
+      <view class="action-btns">
+        <button class="btn reject" bindtap="rejectApply" data-id="{{item._id}}" data-name="{{item.name}}">拒绝</button>
+        <button class="btn pass" bindtap="passApply" data-id="{{item._id}}" data-openid="{{item._openid}}" data-name="{{item.name}}">通过</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>

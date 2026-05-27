@@ -1,0 +1,9 @@
+{
+  "name": "catSearch",
+  "version": "1.0.0",
+  "description": "以图搜猫 - 百度 AI 图像识别 + DeepSeek 匹配",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

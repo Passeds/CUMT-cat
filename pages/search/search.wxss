@@ -1,0 +1,30 @@
+/*搜索框*/
+.search {
+  font-size: 32rpx;
+  margin-left: 50rpx;
+  height: 32rpx;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 搜索空状态 */
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+.search-empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+.search-empty-text {
+  font-size: 28rpx;
+  color: #ccc;
+  text-align: center;
+  line-height: 1.8;
+}
